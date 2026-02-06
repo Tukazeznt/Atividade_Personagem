@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>🎲 Gerador de Personagem</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🎲 Gerador de Personagem</h1>
+    <p>Clique no botão e descubra seu destino!</p>
+
+    <button onclick="gerarPersonagem()">Gerar Personagem</button>
+    <button onclick="resetarPagina()">Resetar</button>
+
+    <div class="resultado">
+        <h2 id="nome"></h2>
+        <p id="classe"></p>
+        <p id="habilidade"></p>
+        <p id="frase"></p>
+        <div class="atributos" id="atributos"></div>
+    </div>
+</div>
+
+<script>
+function gerarPersonagem() {
+
+    const personagens = [
+        { nome: "Nyx", classe: "Assassino" },
+        { nome: "Kai Ren", classe: "Monge" },
+        { nome: "Ragnar", classe: "Guerreiro" },
+        { nome: "Varyn", classe: "Mago" },
+        { nome: "Raven Flecha-Fria", classe: "Arqueiro" }
+    ];
+
+    const habilidades = {
+        Guerreiro: {
+            nome: "Espada Flamejante",
+            frase: "Empunho a chama para proteger… e queimar o mal."
+        },
+        Mago: {
+            nome: "Magia das Sombras",
+            frase: "A escuridão não me teme… ela me obedece."
+        },
+        Arqueiro: {
+            nome: "Flecha Perfurante",
+            frase: "Distância não é proteção. É vantagem pra mim."
+        },
+        Assassino: {
+            nome: "Golpe Silencioso",
+            frase: "Entre um batimento e outro, eu ataco."
+        },
+        Monge: {
+            nome: "Punho do Dragão",
+            frase: "Não é só um soco… é um dragão caindo sobre você."
+        }
+    };
+
+    const personagem = personagens[Math.floor(Math.random() * personagens.length)];
+    const habilidade = habilidades[personagem.classe];
+
+    const atributos = {
+        Força: Math.floor(Math.random() * 20) + 1,
+        Agilidade: Math.floor(Math.random() * 20) + 1,
+        Magia: Math.floor(Math.random() * 20) + 1,
+        Defesa: Math.floor(Math.random() * 20) + 1
+    };
+
+    document.getElementById("nome").innerText = personagem.nome;
+    document.getElementById("classe").innerText = "Classe: " + personagem.classe;
+    document.getElementById("habilidade").innerText = "Habilidade: " + habilidade.nome;
+    document.getElementById("frase").innerText = "⚔️ " + habilidade.frase;
+
+    let textoAtributos = "<strong>Atributos:</strong><br>";
+    for (let att in atributos) {
+        textoAtributos += att + ": " + atributos[att] + "<br>";
+    }
+
+    document.getElementById("atributos").innerHTML = textoAtributos;
+}
+
+function resetarPagina() {
+    location.reload();
+}
+</script>
+
+</body>
+</html>
